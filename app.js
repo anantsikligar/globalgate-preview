@@ -19,11 +19,11 @@ if(f){
  f.querySelector("button").disabled=false
  let age=f.elements.age,parent=f.querySelector('fieldset')
  age.onchange=()=>{parent.disabled=parent.hidden=age.value!=='Under 18'};age.onchange()
- f.onsubmit=e=>{e.preventDefault();if([...f.querySelectorAll('input:enabled')].some(x=>!x.value.trim())){f.querySelector('[role=status]').textContent='Please complete all fields.';return}f.reset();sessionStorage.setItem('demo','1');location.href='thank-you.html'}
-}
-if(one('.filters')){
- const [q,c]=all('.filters input,.filters select');q.value=new URLSearchParams(location.search).get('q')||''
- const update=()=>{let n=0;all('article').forEach(el=>{el.hidden=!!((c.value&&c.value!==el.dataset.city)||!(el.textContent+' '+el.dataset.subject).toLowerCase().includes(q.value.trim().toLowerCase()));if(!el.hidden)n++});one('#count').textContent=n?'':'No matches. Try a different city or subject.'}
- one('.filters button').onclick=()=>{q.value=c.value='';update()};one('.filters').oninput=update;update()
+ f.addEventListener('submit',e=>e.preventDefault())
+ f.querySelector('button').onclick=()=>{
+ const status=f.querySelector('[role=status]')
+ const ready=f.reportValidity()&&[...f.querySelectorAll('input:enabled[required]')].every(x=>x.value.trim())
+ status.textContent=ready?'Your details pass the checks. No enquiry was sent.':'Please complete the required fields.'
+ }
 }
 if(one('.finder')&&innerWidth<620)one('.finder input').placeholder='University or city'

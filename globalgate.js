@@ -19,12 +19,12 @@ if(f){
  f.querySelector("button").disabled=false
  let age=f.elements.age,parent=f.querySelector('fieldset')
  age.onchange=()=>{parent.disabled=parent.hidden=age.value!=='Under 18'};age.onchange()
- f.onsubmit=e=>{e.preventDefault();if([...f.querySelectorAll('input:enabled')].some(x=>!x.value.trim())){f.querySelector('[role=status]').textContent='Please complete all fields.';return}f.reset();sessionStorage.setItem('demo','1');location.href='thank-you.html'}
-}
-if(one('.filters')){
- const [q,c]=all('.filters input,.filters select');q.value=new URLSearchParams(location.search).get('q')||''
- const update=()=>{let n=0;all('article').forEach(el=>{el.hidden=!!((c.value&&c.value!==el.dataset.city)||!(el.textContent+' '+el.dataset.subject).toLowerCase().includes(q.value.trim().toLowerCase()));if(!el.hidden)n++});one('#count').textContent=n?'':'No matches. Try a different city or subject.'}
- one('.filters button').onclick=()=>{q.value=c.value='';update()};one('.filters').oninput=update;update()
+ f.addEventListener('submit',e=>e.preventDefault())
+ f.querySelector('button').onclick=()=>{
+ const status=f.querySelector('[role=status]')
+ const ready=f.reportValidity()&&[...f.querySelectorAll('input:enabled[required]')].every(x=>x.value.trim())
+ status.textContent=ready?'Your details pass the checks. No enquiry was sent.':'Please complete the required fields.'
+ }
 }
 if(one('.finder')&&innerWidth<620)one('.finder input').placeholder='University or city'
 
@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{if(innerWidth>1080&&!menuMore.contains(e.t
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuMore.open=false})
 const publicPage=location.origin+location.pathname
 all('[data-share]').forEach(a=>{a.href=a.dataset.share+encodeURIComponent(publicPage);a.target='_blank';a.rel='noopener'})
-one('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(publicPage);b.textContent='Copied!'}catch{prompt('Copy link',publicPage)}}
+one('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(publicPage);one('#copied').textContent='Copied!';setTimeout(()=>one('#copied').textContent='',2200)}catch{prompt('Copy link',publicPage)}}
 let preference
 try{preference=localStorage.getItem('gg-calendar')}catch{}
 function calendar(){
@@ -54,8 +54,8 @@ if(one('.filters')){
  function apply(){let n=0
  all('article').forEach(el=>{let hit=selects.every((s,i)=>!s.value||(el.dataset[fields[i]]||'').split(' · ').includes(s.value))&&(el.innerText+' '+el.textContent+' '+(el.dataset.subject||'')).toLowerCase().includes(query.value.toLowerCase().trim());el.hidden=!hit;if(hit)n++})
  one('#count').textContent=n?'Showing '+n+' of '+all('article').length+' results':'No matches. Try clearing your filters.'
- if(one('.pending'))one('.pending').hidden=!one('.pending article:not([hidden])')}
- one('.filters').oninput=apply;one('.filters').onchange=apply;one('.filters button').onclick=()=>{query.value='';selects.forEach(s=>s.value='');apply()};apply()
+ one('.noresults').hidden=n!==0; if(one('.pending'))one('.pending').hidden=!one('.pending article:not([hidden])')}
+ one('.filters').oninput=apply;one('.filters').onchange=apply;one('.filters .clear').onclick=()=>{query.value='';selects.forEach(s=>s.value='');apply()};apply()
 }
 if(f){let selectedCourse=new URLSearchParams(location.search).get('course');if(selectedCourse)f.elements.course.value=selectedCourse.slice(0,120)}
 
