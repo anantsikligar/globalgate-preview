@@ -1,5 +1,5 @@
 const menuMore=one('.more')
-document.addEventListener('click',e=>{if(innerWidth>1000&&!menuMore.contains(e.target))menuMore.open=false})
+document.addEventListener('click',e=>{if(innerWidth>1080&&!menuMore.contains(e.target))menuMore.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuMore.open=false})
 const publicPage=location.origin+location.pathname
 all('[data-share]').forEach(a=>{a.href=a.dataset.share+encodeURIComponent(publicPage);a.target='_blank';a.rel='noopener'})
@@ -28,8 +28,8 @@ if(one('.filters')){
 }
 if(f){let selectedCourse=new URLSearchParams(location.search).get('course');if(selectedCourse)f.elements.course.value=selectedCourse.slice(0,120)}
 
-if(innerWidth<=1000)menuMore.open=true
-const smallMenu=matchMedia('(max-width:1000px)')
+if(innerWidth<=1080)menuMore.open=true
+const smallMenu=matchMedia('(max-width:1080px)')
 smallMenu.addEventListener('change',e=>{menuMore.open=e.matches})
 one('#menu').addEventListener('click',()=>{if(smallMenu.matches)menuMore.open=true})
 if(one('.inquiry')){
