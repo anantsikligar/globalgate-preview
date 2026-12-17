@@ -1,0 +1,80 @@
+.course-view{--iris:#562fc1;--ink:#17112c;--faint:#e7e4f0}
+.course-view .uni-hero{padding-bottom:88px}
+.course-view .uni-hero h1{letter-spacing:-.046em;text-wrap:balance;line-height:1.055}
+.course-view .uni-hero .place-line{font-size:18px}
+.factsheet{position:relative;margin-top:-42px;padding:26px 30px;background:#fff;border-radius:20px;box-shadow:0 12px 42px #2011440e,0 1px 4px #2011440c;border:1px solid var(--faint)}
+.factsheet small{font-weight:700;color:#695a89;margin-bottom:9px}
+.factsheet div{min-width:0}
+.factsheet strong,.factsheet a{font-size:clamp(17px,1.45vw,22px);display:block;letter-spacing:-.03em}
+.course-index{display:flex;gap:32px;border-bottom:1px solid var(--faint);padding-top:14px}
+.course-index a{padding:15px 0;color:#514a65;font-size:15px}
+.course-index a:hover,.course-index a:focus-visible{box-shadow:inset 0 -3px var(--iris);color:var(--iris);text-decoration:none}
+.reading{gap:clamp(32px,5vw,86px);grid-template-columns:minmax(0,2fr) minmax(300px,1fr);margin-top:42px}
+.reading h2,.reading>div>h3{letter-spacing:-.045em;font-size:clamp(28px,2.55vw,39px);line-height:1.15}
+.reading p{font-size:16px;line-height:1.65}
+.reading section{padding:0}
+.reading .syll{border-top:1px solid var(--faint);margin:34px 0;padding-top:32px}
+.tiny{display:flex;align-items:center;gap:10px;color:var(--iris);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:750;margin-bottom:12px}
+.syll-title,.units summary{display:flex;align-items:center;gap:13px}
+.syll-title{justify-content:space-between}
+.syll-title button{min-height:44px;padding:0 4px;color:var(--iris);font-size:14px;flex:none}
+.syll-title button:hover{text-decoration:underline}
+.units{margin:20px 0 14px}
+.units details{border:1px solid var(--faint);padding:0;border-radius:15px;margin-bottom:10px;overflow:hidden;background:white}
+.units details[open]{border-color:#c8b9f7}
+.units summary{list-style:none;padding:16px 20px;font-size:17px;line-height:1.35}
+.units summary::-webkit-details-marker{display:none}
+.units summary span{font-size:13px;border-radius:9px;color:var(--iris);background:#f0ebff;padding:8px 10px;font-variant-numeric:tabular-nums}
+.units summary:after{content:'+';margin-left:auto;font-size:23px;line-height:1;color:var(--iris);font-weight:500}
+.units details[open] summary{background:#f5f2ff}
+.units details[open] summary:after{content:'−'}
+.units details[open] summary span{color:#fff;background:#5a32bf}
+.units ul,.jobs ul{list-style:none;padding:0 22px;margin:0}
+.units li,.jobs li{padding:13px 0;display:flex;gap:14px;align-items:baseline;line-height:1.5;font-size:15px}
+.units li{color:#383148}
+.units li+li{border-top:1px solid #efedf5}
+.units li:before,.jobs li:before{content:'';flex:none;height:7px;width:7px;border-radius:50%;background:#8c71d7}
+.reading .jobs{border-radius:22px;color:#fff;padding:clamp(23px,3vw,40px);margin-top:36px;background:radial-gradient(ellipse at top right,#5930b5,transparent 68%),#180e34}
+.jobs .tiny,.jobs a,.jobs a:hover{color:#d1ff66}
+.jobs h2{color:white}
+.jobs ul{padding:0;margin-top:16px}
+.jobs li{border-bottom:1px solid #ffffff25;font-size:18px;font-weight:600}
+.jobs li:before{background:#d1ff66}
+.jobs p{color:#e3def4;font-size:14px;margin:18px 0}
+.course-action{display:grid;gap:10px;border-radius:20px;background:#f3f0fc;padding:24px;margin-bottom:22px}
+.course-action small{color:#5838b3;font-weight:650}
+.course-action strong{font-size:22px;line-height:1.22;letter-spacing:-.04em}
+.course-action span{color:#504366;font-size:15px}
+.course-action a{margin-top:8px;text-align:center;background:var(--iris);border-radius:30px;color:white;padding:14px 18px}
+.course-action a:hover{color:white;background:#48279e;text-decoration:none}
+.steps{background:white;color:var(--ink);border:1px solid var(--faint);padding:22px}
+.steps a,.steps a:last-child{color:#463765;border-bottom:1px solid var(--faint)}
+.steps a:last-child{border:none}
+.steps a:hover{color:var(--iris)}
+.reading aside>a{padding:16px 0}
+@media(max-width:940px){
+.reading{grid-template-columns:minmax(0,1fr)}
+.course-action{display:none}
+}
+@media(max-width:780px){
+.course-view .uni-hero{padding-bottom:60px}
+.factsheet{padding:20px;margin-top:-30px;gap:18px 12px;border-radius:16px}
+.factsheet strong,.factsheet a{font-size:16px}
+.factsheet small{font-size:11px;margin-bottom:5px}
+.course-index{justify-content:space-between;gap:8px;padding-top:6px}
+.course-index a{font-size:13px}
+.reading{margin-top:24px}
+.reading .syll{margin:24px 0;padding-top:24px}
+.units summary{font-size:16px;padding:13px 14px;gap:10px}
+.units li{font-size:14px;gap:10px}
+.units ul{padding:0 16px}
+.reading .jobs{margin-top:22px}
+.jobs li{font-size:16px}
+.syll-title button{font-size:13px}
+}
+@media(max-width:385px){
+.course-index{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.course-index a{padding:12px 0;text-align:center}
+.factsheet{padding:16px}
+.factsheet strong,.factsheet a{font-size:15px}
+}
