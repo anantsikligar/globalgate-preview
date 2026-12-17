@@ -26,3 +26,11 @@
 @media(max-width:760px){header nav.open .phone-links a{justify-content:flex-start}header nav.open{box-shadow:0 12px 28px #0b081e20,0 80vh 0 80vh #0b081e50}.navigating header{background:white}.navigating header nav.open{box-shadow:0 20px 40px #100b2330}.navigating main{opacity:.4}.view-contact .drawer-foot{flex-wrap:wrap}#menu,.share-float{-webkit-tap-highlight-color:transparent}.view-programs main .grid~h2{margin-top:30px}}
 @media(min-width:1081px){.wa:after{display:none}.wa{right:10px;padding:13px}.selects label{display:flex;align-items:center}.filters .clear{min-width:0}.filters select{max-width:none;font-size:14px;min-height:52px}.view-programs .banner .label,.view-universities .banner .label{display:none}}
 @media(min-width:761px) and (max-width:1080px){.selects{order:3}.selects select{max-width:100%}}
+
+/* Keep controls and reading positions stable. */
+html{scroll-behavior:auto}
+.card:is(:hover,:focus-within),.card:is(:hover,:focus-within) img,.btn:hover,.btn:active,.numbers a:hover svg,.reasons a:hover img,.reasons a:focus-visible img,.sharing :is(.network,#copy):hover{transform:none!important}
+.card,.btn,.card img,.reasons img,.numbers svg,.sharing a{transition:background-color .12s,color .12s,border-color .12s}
+.card:hover{border-color:#b9aaf8;box-shadow:none}
+.split>img{height:auto}
+@media(min-width:1081px){header{top:0}html{scroll-padding-top:146px}.legal aside{top:146px}}

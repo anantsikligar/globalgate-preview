@@ -1,18 +1,10 @@
 const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 one('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',one('nav').classList.toggle('open'))
-const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.gsap
-if(motion){
- if(window.Lenis&&matchMedia('(pointer:fine)').matches){const lenis=new Lenis({lerp:.16,anchors:true});gsap.ticker.add(t=>lenis.raf(t*1000))}
- if(one('.lead'))gsap.from('.lead>*',{y:19,opacity:.87,duration:.65,stagger:.09,ease:'power3.out'})
- const watcher=new IntersectionObserver(entries=>{let i=0;for(const e of entries)if(e.isIntersecting){watcher.unobserve(e.target);gsap.from(e.target,{y:24,opacity:.83,delay:i++*.065,duration:.6,clearProps:'transform,opacity',ease:'power3.out'})}})
- all('.card,section h2,.feature img').forEach(e=>watcher.observe(e))
-}
 let index=0
 all('.controls button').forEach((btn,i)=>btn.onclick=()=>{
  index=(index+(i?1:2))%3
  const img=one('.scene');img.src=['campus','11','12'][index]+'.webp';img.alt=['Campus courtyard with international flags','Students studying together outdoors','Graduates raising their caps'][index]
  one('.controls span').textContent='0'+(index+1)+' / 03'
- if(motion)gsap.fromTo(img,{opacity:.35,scale:1.05},{opacity:1,scale:1,duration:.8,overwrite:true})
 })
 const f=one('.inquiry form')
 if(f){
@@ -84,14 +76,79 @@ if(one('.progress')){
 let boxes=all('.story input[type=checkbox]')
 function render(){let n=boxes.filter(e=>e.checked).length;one('progress').max=boxes.length;one('progress').value=n;one('output').textContent=n+' of '+boxes.length+' ready'}
 boxes.forEach(b=>b.onchange=render);render()}
-if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-all('.numbers strong').forEach(el=>{let end=el.textContent,n=parseInt(end);if(n>0){let state={n:0};gsap.to(state,{n,duration:1.15,ease:'power2.out',onUpdate:()=>el.textContent=end.replace(/[0-9]+/,Math.round(state.n)),onComplete:()=>el.textContent=end})}})
-gsap.from('.banner h1',{y:12,duration:.55,opacity:.8})
-}
 if(innerWidth<=1080)menuMore.open=true
 one('#menu').addEventListener('click',()=>{if(innerWidth<=1080)menuMore.open=true})
-all('.slideNav button').forEach((b,i)=>b.onclick=()=>{const rail=one('.featured .grid'),distance=rail.children[1].offsetLeft-rail.children[0].offsetLeft;rail.scrollBy({left:(i?1:-1)*distance,behavior:motion?'smooth':'instant'})})
-const masthead=one('header')
-const syncHeader=()=>masthead.classList.toggle('scrolled',scrollY>28)
-addEventListener('scroll',syncHeader,{passive:true})
-syncHeader()
+all('.slideNav button').forEach((b,i)=>b.onclick=()=>{const rail=one('.featured .grid'),distance=rail.children[1].offsetLeft-rail.children[0].offsetLeft;rail.scrollBy({left:(i?1:-1)*distance,behavior:'instant'})})
+
+;
+const mobile=matchMedia('(max-width: 760px)')
+function closeNavigation(){one('nav').classList.remove('open');one('#menu').setAttribute('aria-expanded','false');document.body.classList.remove('navigating')}
+one('#menu').addEventListener('click',()=>{
+ const opened=one('nav').classList.contains('open')
+ document.body.classList.toggle('navigating',opened);if(opened)pop(false)
+ one('#menu').setAttribute('aria-label',opened?'Close menu':'Menu')
+})
+document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a,.share-float'))closeNavigation()})
+smallMenu.addEventListener('change',closeNavigation)
+all('.foot-toggle,.contents-toggle').forEach(b=>b.onclick=()=>{let opened=b.parentNode.classList.toggle('expanded');b.setAttribute('aria-expanded',String(opened))})
+if(one('#place'))one('#place').onchange=e=>all('tbody tr').forEach(r=>r.hidden=!!e.target.value&&r.cells[1].textContent!==e.target.value)
+if(one('.filters')){
+ let filters=one('.filters'),toggle=one('.refine')
+ toggle.onclick=()=>{toggle.setAttribute('aria-expanded',String(filters.classList.toggle('expanded')))}
+ const totals=()=>{let count=all('.filters select').filter(s=>s.value!=='').length;toggle.lastChild.textContent=count?'Filters ('+count+')':'Filters'}
+ filters.addEventListener('change',totals);one('.clear').addEventListener('click',totals)
+}
+if(f){
+ let other=f.elements.preference,uni=f.elements.campus
+ function syncOther(){other.disabled=other.closest('label').hidden=uni.value!=='Other university'}
+ uni.addEventListener('change',syncOther);syncOther()
+ const area=new URLSearchParams(location.search).get('area')
+ if(area&&[...f.elements.domain.options].some(t=>t.value===area))f.elements.domain.value=area
+ if(one('.mobile-form')){
+ let trigger=one('.mobile-form')
+ function syncForm(){
+ let visible=!mobile.matches||location.hash==='#enquiry'||!!new URLSearchParams(location.search).get('course')
+ f.closest('.inquiry').hidden=!visible;trigger.hidden=visible
+ if(visible&&location.hash==='#enquiry')requestAnimationFrame(()=>one('#enquiry').scrollIntoView())
+ }
+ syncForm();addEventListener('hashchange',syncForm);mobile.addEventListener('change',syncForm)
+ }
+}
+const updateShare=()=>{let caption=document.title,url=encodeURIComponent(location.origin+location.pathname)
+all('.network').forEach((a,i)=>{a.href=a.dataset.share+(i===0?encodeURIComponent(caption+' ')+url:url)+(i===2?'&title='+encodeURIComponent(caption):i===3?'&text='+encodeURIComponent(caption):'')})}
+updateShare()
+if(one('.view-universities,.view-programs')){
+ const items=all('article')
+ items.forEach(item=>{const body=item.querySelector('dl,.campusInfo');if(!body||!item.classList.contains('degree'))return
+ const b=document.createElement('button');b.type='button';b.className='show-course';b.textContent='Course details +';b.setAttribute('aria-expanded','false');body.before(b)
+ b.onclick=()=>{const opened=item.classList.toggle('details-on');b.textContent=opened?'Hide details −':'Course details +';b.setAttribute('aria-expanded',String(opened))}
+ })
+}
+if(one('.view-index .reasons')){
+ let selected=one('.reasons a')
+ all('.reasons a').forEach(el=>el.addEventListener('focus',()=>selected=el))
+}
+
+if(one('.load-more')){
+ const moreResults=one('.load-more'),directory=one('.filters')
+ let limit=6
+ function paginate(){
+  let items=all('article:not([hidden])')
+  all('article').forEach(el=>el.classList.remove('only-later'))
+  let rest=items.length-limit
+  if(mobile.matches)items.slice(limit).forEach(el=>el.classList.add('only-later'))
+  moreResults.hidden=!mobile.matches||rest<=0
+  if(!moreResults.hidden){
+   moreResults.textContent='Show '+Math.min(rest,6)+' more '+(one('.degree')?'programs':'universities')
+   one('#count').textContent=limit+' of '+items.length+' matches'
+   const last=items[limit-1].closest('.grid')
+   last.after(moreResults)
+  }else if(items.length)one('#count').textContent='Showing '+items.length+' of '+all('article').length+' results'
+  if(one('.pending'))one('.pending').hidden=!one('.pending article:not([hidden]):not(.only-later)')
+ }
+ const restart=()=>{limit=6;paginate()}
+ directory.addEventListener('input',restart);directory.addEventListener('change',restart);one('.clear').addEventListener('click',restart)
+ mobile.addEventListener('change',restart)
+ moreResults.onclick=()=>{const next=all('article:not([hidden])')[limit];limit+=6;paginate();if(next){next.scrollIntoView({block:'start'});next.setAttribute('tabindex','-1');next.focus({preventScroll:true})}}
+ paginate()
+}
