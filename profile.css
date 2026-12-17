@@ -1,0 +1,85 @@
+.uni-hero{background:#100c24;color:white;position:relative;isolation:isolate;padding:36px var(--pad) 52px;overflow:hidden}
+.uni-hero:before,.uni-hero:after{position:absolute;content:"";inset:0;z-index:-1}
+.uni-hero:before{left:29%;background:var(--photo) center 46%/cover}
+.uni-hero:after{background:linear-gradient(90deg,#100c24 12%,#100c24 29%,#100c24bd 45%,transparent 78%),linear-gradient(0deg,#100c2450,transparent)}
+.uni-hero .crumb{font-size:13px;color:#ddd9ed;margin:0 0 42px}
+.uni-hero .label{font-size:13px;color:#d1ff54;text-transform:uppercase;letter-spacing:.14em}
+.uni-hero h1{font-size:clamp(48px,5.2vw,83px);line-height:1.02;letter-spacing:-.055em;max-width:15em;text-wrap:balance;margin:14px 0 18px;color:white}
+.place-line{display:flex;align-items:center;gap:8px;color:#f4f2fa;font-size:17px}
+.place-line svg{flex:none}
+.uni-hero .bannerlinks{margin-top:28px;gap:22px}
+.uni-hero .bannerlinks a{min-height:46px;color:white}
+.uni-hero .bannerlinks a:first-child{background:#caff46;color:#151028;padding:12px 21px;border-radius:28px}
+.uni-hero .bannerlinks svg{color:inherit}
+.jump{display:flex;gap:clamp(22px,4vw,58px);padding:0 var(--pad);border-bottom:1px solid #e6e4ee;color:#534f62;font-size:15px}
+.jump a{padding:19px 0}
+.jump a:first-child,.jump a:hover{color:#572cc6;box-shadow:inset 0 -3px #683be1}
+.jump a:last-child{margin-left:auto;color:#582dc6}
+.academic{padding-top:0;padding-bottom:64px}
+.academic-grid{padding-top:48px;grid-template-columns:minmax(0,2.3fr) minmax(305px,1fr);gap:4vw}
+.academic h2 sup{font-size:15px;color:#6233ce;background:#f0eafe;letter-spacing:0;display:inline-block;margin-left:12px;padding:5px 10px;border-radius:30px;vertical-align:middle}
+.level-tabs{border-radius:12px;background:#f5f4f9}
+.level-tabs button{border-radius:9px;min-height:40px}
+.level-tabs [aria-pressed=true]{background:white;color:#4b24ae;box-shadow:0 2px 6px #28145921}
+.academic-grid .course-list{border:none;margin:0;border-radius:0}
+.academic-grid .course-line,.columns{display:grid;grid-template-columns:46px minmax(0,1.5fr) minmax(0,.68fr) minmax(0,.95fr) 44px;gap:14px;align-items:center;padding:19px 0;border-bottom:1px solid #eceaf2;border-top:none}
+.columns{padding:27px 0 10px;text-transform:uppercase;font-size:11px;letter-spacing:.1em;color:#736e85;font-weight:700}
+.columns span:first-child{grid-column:1/3}
+.columns span:last-child{text-align:center}
+.course-line i{display:grid;place-items:center;color:#532ab4;background:#f0ebff;width:46px;height:46px;border-radius:14px;font:700 14px DM,sans-serif}
+.course-line[data-level=Postgraduate] i{color:#13665b;background:#dff7ee}
+.academic-grid .course-line strong{font-size:16px;line-height:1.35;letter-spacing:-.015em}
+.academic-grid .course-line b{font-size:15px;color:#292340}
+.academic-grid .course-line .ask{display:grid;place-items:center;padding:0;width:44px;height:44px;border:1px solid #ded9ee;background:white;color:#5630c9;font-size:20px}
+.academic-grid .course-line .ask:hover{background:#5529bd;color:white}
+.applybox{background:radial-gradient(ellipse at top right,#4c308a,transparent 64%),#17102e;color:white;padding:28px}
+.applybox h3:first-child{font-size:27px}
+.applybox svg,.applybox p a{color:#d2ff69}
+.applybox p{color:#e4dff4}
+.applybox>a{border-color:#ffffff40;color:white;display:inline-block;margin-right:14px;font-size:14px}
+.admit-panel .award{display:block;background:#f2eeff;color:#201338;padding:25px;border:none;margin:18px 0}
+.admit-panel .award h3{display:flex;align-items:center;gap:10px;font-size:23px}
+.admit-panel .award svg{width:26px;height:26px;color:#6830cb}
+.admit-panel .award p{color:#4a405e;font-size:15px}
+.admit-panel .award a{display:inline-block;margin-top:12px;color:#5c2abf;padding-bottom:0}
+.subject-box{padding:16px 0;border-top:1px solid #ddd9eb}
+.subject-box summary{cursor:pointer;padding:8px 0}
+.campus-life{border-top:1px solid #ece9f7}
+@media(max-width:1100px){
+.academic-grid{grid-template-columns:1fr}
+.admit-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.admit-panel .award{margin:0}
+.admit-panel .applybox{grid-row:auto}
+.subject-box{grid-column:1/-1}
+}
+@media(max-width:740px){
+.uni-hero{padding:23px var(--pad) 30px}
+.uni-hero:before{left:0}
+.uni-hero:after{background:linear-gradient(90deg,#0c0624db,#0c062455),linear-gradient(0deg,#0c0624ed,transparent)}
+.uni-hero h1{font-size:clamp(36px,9vw,50px);margin:10px 0 13px}
+.uni-hero .crumb{font-size:12px;margin-bottom:38px}
+.uni-hero .label{font-size:11px}
+.place-line{font-size:14px}
+.uni-hero .bannerlinks{gap:12px;margin-top:20px;font-size:12px}
+.uni-hero .bannerlinks a:first-child{padding:10px 13px}
+.uni-hero .bannerlinks svg{display:none}
+.jump{font-size:13px;justify-content:space-between;gap:8px}
+.jump a:last-child{display:none}
+.jump a{padding:15px 0}
+.academic-grid{padding-top:28px}
+.academic{padding-bottom:24px}
+.admit-panel{display:block}
+.admit-panel .award{margin:14px 0}
+.columns,.course-line i{display:none}
+.academic-grid .course-line{grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;padding:17px 0}
+.academic-grid .course-line>div{grid-column:1}
+.academic-grid .course-line .ask{grid-column:2;grid-row:1/4}
+.academic-grid .course-line span,.academic-grid .course-line b{grid-column:1}
+.academic-grid .course-line b{color:#5531b4}
+.academic-grid .course-line span{font-size:13px}
+.academic-grid .course-line small{display:none}
+.level-tabs{margin-top:16px}
+.level-tabs button{min-height:44px}
+}
+@media(max-width:360px){.uni-hero .bannerlinks{gap:5px;font-size:11px}.uni-hero .bannerlinks a:first-child{padding-inline:9px}.jump{font-size:12px}}
+@media(min-width:741px){.uni-hero h1{max-width:62%}}
