@@ -31,7 +31,7 @@ if(find('.duo')){
    'Study areas':r=>r[3].innerHTML,
    'Tuition & dates':r=>r[4].innerHTML.replace(' · <a',' <br><a'),
    'Scholarships':r=>'<p>'+catalog[id(r)].fund+'</p><a href="'+catalog[id(r)].source+'">Funding details ↗</a>',
-   'Programs, duration & tuition':r=>catalog[id(r)].courses.map(c=>'<div class="compare-course"><a href="'+c.link+'">'+c.title+' ↗</a><span>'+c.duration+'</span><b>'+c.fee+'</b></div>').join(''),
+   'Programs, duration & tuition':r=>catalog[id(r)].courses.map(c=>'<div class="compare-course"><a href="'+c.page+'">'+c.title+' ↗</a><span>'+c.duration+'</span><b>'+c.fee+'</b></div>').join(''),
    'Regulator':r=>r[2].innerHTML,
    'Campus guide':r=>r[0].innerHTML
   }

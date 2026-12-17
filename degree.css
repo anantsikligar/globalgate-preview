@@ -1,0 +1,33 @@
+.course-view .uni-hero h1{font-size:clamp(36px,4.4vw,68px);overflow-wrap:anywhere}
+.course-view .uni-hero:after{background:linear-gradient(95deg,#110e26 22%,#110e26ed 35%,#110e268c 62%,transparent)}
+.degree-wrap{padding:0 var(--pad) 70px;color:#17112d}
+.factsheet{display:grid;grid-template-columns:repeat(4,1fr);padding:30px 0;border-bottom:1px solid #e9e5f1;gap:20px}
+.factsheet div+div{border-left:1px solid #e9e5f1;padding-left:24px}
+.factsheet small{display:block;text-transform:uppercase;font-size:12px;letter-spacing:.09em;color:#696180;margin-bottom:6px}
+.factsheet strong,.factsheet a{font-size:clamp(17px,1.45vw,23px);line-height:1.2}
+.degree-wrap a,.detail-link{color:#5834bb}
+.degree-wrap a:hover,.detail-link:hover,.degree h3 a:hover,.course-line strong a:hover{color:#5328bc;text-decoration:underline}
+.reading{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:7vw;margin-top:44px}
+.reading h2{font-size:clamp(32px,3.1vw,50px);letter-spacing:-.045em;margin:0}
+.reading p{font-size:17px;line-height:1.65;color:#524d62;margin:12px 0}
+.reading h3{font-size:25px;letter-spacing:-.035em;margin:32px 0 12px}
+.grant,.steps{border-radius:22px;background:#f3f0ff;padding:26px;margin-top:30px}
+.steps{margin:0;background:linear-gradient(145deg,#342061,#120d28);color:white}
+.steps a{display:block;color:white;padding:14px 0;border-bottom:1px solid #ffffff25}
+.steps a:last-child,.steps a:hover{color:#d3ff58;border:none}
+.steps h3,.grant h3{margin:0 0 12px}
+.reading aside>a{display:block;border-bottom:1px solid #e5e1ef;padding:14px 0}
+.reading aside span{display:block;font-size:14px;color:#625b72;font-weight:500}
+.reading aside small{display:block;margin-top:18px}
+.view-programs .degree h3 a{font-weight:inherit}
+.view-programs .degree .actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.view-programs .degree .actions .detail-link{font-size:14px;padding:12px 0}
+@media(max-width:780px){
+.factsheet{grid-template-columns:1fr 1fr;padding:23px 0;gap:18px 12px}
+.factsheet div+div{border:none;padding:0}
+.reading{display:block;margin-top:27px}
+.reading p{font-size:16px}
+.steps{margin-top:24px}
+.course-view .uni-hero:after{background:linear-gradient(110deg,#100924ed,#100924a8)}
+.course-view .bannerlinks{gap:8px 16px}
+}
