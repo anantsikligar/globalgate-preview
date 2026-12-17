@@ -11,3 +11,7 @@ boxes.forEach(b=>b.onchange=render);render()}
 if(innerWidth<=1080)menuMore.open=true
 one('#menu').addEventListener('click',()=>{if(innerWidth<=1080)menuMore.open=true})
 all('.slideNav button').forEach((b,i)=>b.onclick=()=>{const rail=one('.featured .grid'),distance=rail.children[1].offsetLeft-rail.children[0].offsetLeft;rail.scrollBy({left:(i?1:-1)*distance,behavior:'instant'})})
+const masthead=one('header')
+const syncHeader=()=>masthead.classList.toggle('scrolled',scrollY>28)
+addEventListener('scroll',syncHeader,{passive:true})
+syncHeader()

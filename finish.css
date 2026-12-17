@@ -33,4 +33,4 @@ html{scroll-behavior:auto}
 .card,.btn,.card img,.reasons img,.numbers svg,.sharing a{transition:background-color .12s,color .12s,border-color .12s}
 .card:hover{border-color:#b9aaf8;box-shadow:none}
 .split>img{height:auto}
-@media(min-width:1081px){header{top:0}html{scroll-padding-top:146px}.legal aside{top:146px}}
+@media(prefers-reduced-motion:reduce){header>a:first-of-type{transition:none}}
