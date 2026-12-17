@@ -13,23 +13,25 @@ if(find('.duo')){
   pick.onchange=update
  })
  if(picks[0].value===picks[1].value)picks[1].selectedIndex=picks[0].selectedIndex?0:1
+ const catalog=JSON.parse(find('#courses').textContent)
  function update(){
   const pair=picks.map((pick,i)=>{
    const r=rows[pick.selectedIndex]
    for(const opt of pick.options)opt.disabled=opt.value===picks[1-i].value
    pick.previousElementSibling.textContent=r[0].textContent
-   pick.parentElement.style.backgroundImage='linear-gradient(0deg,#100829f7, #10082933 85%),url('+(14+pick.selectedIndex)+'.webp)'
+   const campus=catalog[id(r)]
+   pick.parentElement.style.backgroundImage=campus.photo?'linear-gradient(0deg,#100829f7, #10082933 85%),url('+campus.photo+')':'linear-gradient(135deg,#613ac7,#160e31)'
+   pick.parentElement.title=campus.caption
    url.searchParams.set(i?'right':'left',pick.value)
    return r
   })
   history.replaceState(null,'',url.pathname+url.search+location.hash)
-  const courses=JSON.parse(find('#courses').textContent)
   const fields={
    'Location':r=>r[1].innerHTML,
    'Study areas':r=>r[3].innerHTML,
-   'Programs & duration':r=>courses[id(r)].map(([name,time])=>'<p>'+name+' · <b>'+time+'</b></p>').join('')||'<a href="'+r[4].querySelectorAll('a')[1].href+'">Check courses and duration ↗</a>',
    'Tuition & dates':r=>r[4].innerHTML.replace(' · <a',' <br><a'),
-   'Scholarships':r=>'<a href="'+r[4].querySelectorAll('a')[id(r)==='york'?0:1].href+'">'+(id(r)==='york'?'See scholarship prospectus':'Ask admissions about funding')+' ↗</a>',
+   'Scholarships':r=>'<p>'+catalog[id(r)].fund+'</p><a href="'+catalog[id(r)].source+'">Funding details ↗</a>',
+   'Programs, duration & tuition':r=>catalog[id(r)].courses.map(c=>'<div class="compare-course"><a href="'+c.link+'">'+c.title+' ↗</a><span>'+c.duration+'</span><b>'+c.fee+'</b></div>').join(''),
    'Regulator':r=>r[2].innerHTML,
    'Campus guide':r=>r[0].innerHTML
   }

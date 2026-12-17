@@ -1,0 +1,127 @@
+.catalog{background:#f6f5fc;color:var(--ink);padding:clamp(34px,5vw,78px) var(--pad)}
+.catalog h2{margin:10px 0 16px}
+.course-list,.award,.notice{border-radius:20px;background:white;border:1px solid #e3def0;overflow:hidden}
+.course-list{margin-top:28px}
+.course-line{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.25fr) auto;gap:24px;align-items:center;padding:20px 26px;line-height:1.4}
+.course-line+.course-line,.compare-course+.compare-course{border-top:1px solid #e6e1f1}
+.course-line small,.compare-course span,.compare-course b{display:block}
+.course-line small{color:#635f76;margin-bottom:5px}
+.course-line strong{font-size:18px}
+.course-line span{font-size:15px}
+.course-line:hover{background:#fbfaff}
+.course-line b,.attribution a,.course-line a:hover{color:#5732ba}
+.course-line .ask{background:#ede8ff;color:#49259e;padding:12px 17px;border-radius:24px;text-align:center}
+.award,.notice{padding:clamp(22px,3vw,44px);margin-top:25px}
+.award{display:flex;gap:24px;align-items:center;justify-content:space-between;background:linear-gradient(117deg,#150e30,#4b259c);color:white}
+.award h3{font-size:27px;margin:0}
+.award p{color:#f0ebff;max-width:740px;margin:8px 0 0}
+.award a{color:#d6ff61;flex:none;padding:10px 0}
+.profile .attribution{font-size:14px;line-height:1.55}
+.uni-type{display:grid;place-items:center;text-align:center;font-size:clamp(21px,2vw,32px);font-weight:700;color:white;background:linear-gradient(130deg,#5235bd,#1a0c3c);height:100%;min-height:200px;padding:36px 20px;line-height:1.08}
+.compare-course{padding:10px 0;line-height:1.45}
+.compare-course b{margin-top:5px}
+.catalog,.course-line,.degree,.award{overflow-wrap:anywhere}
+@media(max-width:860px){
+.course-line{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;padding:18px}
+.course-line>div{grid-column:1/-1}
+.course-line .ask{grid-column:2;grid-row:2/4;font-size:14px;padding:12px}
+.course-line b{grid-column:1}
+.award{display:block}.award a{display:inline-block;margin-top:8px}
+}
+.profile-nav{display:flex;justify-content:center;gap:clamp(15px,5vw,75px);padding:0 12px;border-bottom:1px solid var(--line)}
+.profile-nav a{display:flex;align-items:center;padding:16px 0;line-height:1.3;color:#4a3199;text-align:center}
+.profile-nav a:hover{box-shadow:inset 0 -3px #673ae0}
+.campus-life{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);align-items:center;gap:4vw;padding:clamp(34px,5vw,78px) var(--pad);background:linear-gradient(165deg,#f3f0ff,#fff)}
+.campus-life h2{font-size:clamp(36px,4vw,62px);letter-spacing:-.05em;line-height:1;margin:14px 0 22px}
+.campus-life p{color:#514c67;line-height:1.7}
+.campus-life .life-links{display:flex;flex-wrap:wrap;gap:0 20px;color:#542ac1}
+.life-links a{padding:10px 0}
+.gallery{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));height:clamp(330px,29vw,475px);gap:9px}
+.gallery>*{position:relative;overflow:hidden;border-radius:17px;padding:0;min-width:0;background:linear-gradient(125deg,#582dc8,#100e24);color:white}
+.gallery>*:first-child{grid-row:1/-1}
+.gallery.count2>*{grid-row:1/-1}
+.gallery.count0>*{grid-column:1/-1}
+.gallery img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery span{position:absolute;inset:auto 0 0;text-align:left;padding:44px 16px 16px;background:linear-gradient(transparent,#0b0623e8);font-size:14px;line-height:1.35;color:white}
+.gallery button:after{content:'⤢';position:absolute;top:10px;right:10px;background:#120a29a8;color:white;width:32px;height:32px;line-height:30px;border-radius:50%;font-size:20px}
+.gallery button:hover:after{background:#6540cd}
+.gallery .city-guide,.gallery .deakin-campus{display:flex;flex-direction:column;justify-content:center;padding:30px;color:white}
+.gallery .city-guide strong{font-size:clamp(42px,5vw,74px);color:#d5ff58}
+.gallery .deakin-campus:before{content:'Deakin University · GIFT City';font-size:30px;line-height:1.1}
+#gallery-view{width:min(94vw,960px);max-width:none;max-height:94dvh;padding:0;background:#100e24;color:white}
+#gallery-view>img{width:100%;height:65dvh;display:block;object-fit:contain}
+#gallery-view>div{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:center;padding:16px}
+#gallery-view button{flex:none;display:grid;place-items:center;width:44px;height:44px;color:white;background:#332657;border-radius:50%;font-size:22px}
+#gallery-view a{display:block;color:#d5ff58;font-size:14px;padding:7px}
+#gallery-view .exit-photo{position:absolute;top:12px;right:12px}
+body:has(#gallery-view[open]){overflow:hidden}
+@media(max-width:880px){
+.campus-life{grid-template-columns:1fr;gap:20px}
+.gallery{height:clamp(245px,65vw,360px);gap:6px}
+.gallery span{font-size:12px;padding:28px 9px 10px}
+.profile-nav{font-size:14px;gap:12px}
+.gallery>*{border-radius:13px}
+#gallery-view>img{height:51dvh}
+}
+@media(max-width:460px){
+.profile-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;font-size:14px}
+.profile-nav a{justify-content:center;padding:12px 0;min-height:44px}
+.gallery{grid-template-columns:1.15fr 1fr}
+}
+.academic{padding:40px var(--pad) 0;background:#fff;color:var(--ink)}
+.uni-intro,.uni-actions,.level-tabs{display:flex;align-items:center;gap:20px}
+.uni-intro{justify-content:space-between;padding-bottom:30px;border-bottom:1px solid #e6e1ee}
+.academic h2{font-size:clamp(30px,3vw,44px);margin:8px 0;letter-spacing:-.045em;line-height:1.12}
+.academic p{margin:0;color:#565166;line-height:1.55}
+.uni-actions{color:#5233ba}
+.uni-actions a{padding:12px 0}
+.uni-actions a:last-child{background:#5732c9;color:#fff;border-radius:35px;padding:14px 21px}
+.academic-grid{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(265px,1fr);gap:3vw;padding-top:34px}
+.academic-grid #courses h2{margin-top:0}
+.academic-grid .course-list{margin-top:18px;border-radius:16px}
+.academic-grid .course-line{grid-template-columns:minmax(0,1.55fr) minmax(0,.7fr) minmax(0,1fr) auto;gap:14px;padding:19px 20px}
+.academic-grid .course-line[hidden]{display:none}
+.academic-grid .course-line small{color:#695989;font-size:13px}
+.academic-grid .course-line strong{font-size:17px}
+.academic-grid .course-line .ask{font-size:14px;padding:12px}
+.academic-grid .course-line b{font-size:15px}
+.level-tabs{margin-top:22px;gap:4px;border-radius:30px;padding:4px;width:max-content;max-width:100%;background:#f2effa}
+.level-tabs button{padding:10px 16px;min-height:44px;border-radius:24px;font-size:14px}
+.level-tabs [aria-pressed=true]{background:#241646;color:#fff}
+.admit-panel h3{font-size:23px;line-height:1.2;margin:0 0 18px;letter-spacing:-.035em}
+.applybox{border-radius:20px;background:#f4f1ff;padding:25px}
+.applybox h3:not(:first-child){display:flex;gap:9px;align-items:center;font-size:17px;margin:18px 0 8px;letter-spacing:0}
+.applybox svg{width:23px;height:23px;color:#6639c6}
+.applybox p{font-size:15px}
+.applybox a,.life-jump{color:#542bb6}
+.applybox>a{display:block;padding:18px 0 0;margin-top:18px;border-top:1px solid #dad1ec}
+.subject-box{padding:24px 2px}
+.admit-panel .subjects{display:flex;flex-wrap:wrap;gap:7px}
+.admit-panel .subjects span{background:#f7f6fb;color:#40365c;border:1px solid #e8e4f1;font-size:13px;padding:6px 10px;border-radius:12px}
+.life-jump{display:inline-block;padding:10px 0}
+.funding{padding:32px var(--pad) 48px}
+.funding .award{margin:0}
+.campus-life .attribution{font-size:13px}
+.campus-life .attribution a{color:#5935be}
+@media(max-width:1080px){
+.academic-grid{grid-template-columns:minmax(0,1fr)}
+.admit-panel{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.admit-panel .applybox{grid-row:1/3}
+.uni-actions{flex-shrink:0}
+}
+@media(max-width:860px){
+.academic-grid .course-line{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:17px}
+}
+@media(max-width:700px){
+.academic{padding-top:26px}
+.uni-intro{display:block;padding-bottom:16px}
+.uni-actions{margin-top:15px;gap:14px;font-size:14px;justify-content:space-between}
+.uni-actions a:last-child{padding:12px 15px}
+.academic-grid{padding-top:24px;gap:24px}
+.admit-panel{display:block}
+.academic p{font-size:15px}
+.level-tabs{width:100%;justify-content:space-between;gap:0}
+.level-tabs button{padding:9px 6px;font-size:clamp(12px,3.45vw,14px);justify-content:center;flex:auto}
+.subject-box{padding-bottom:10px}
+.funding{padding-top:17px;padding-bottom:28px}
+}
