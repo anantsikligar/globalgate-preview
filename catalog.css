@@ -1,0 +1,52 @@
+body.view-programs main section{padding-top:clamp(28px,3.3vw,54px)}
+.view-programs .filters{border:1px solid #e2dfef;padding:14px;background:white;box-shadow:0 6px 22px #1e163508;border-radius:18px}
+.resultsBar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 4px}
+.resultsBar #count{font-weight:700;color:#201a3c;margin:0}
+.resultsBar #savedOnly{margin:0;font-size:14px;padding:11px 16px}
+.view-programs .courseNotice{margin:0 0 22px;font-size:14px}
+body.view-programs .catalogGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+body.view-programs article.programCard{--accent:#5830cd;--tint:#eee9ff;display:flex;flex-direction:column;background:#fff;border:1px solid #deddeb;border-radius:22px;padding:clamp(18px,1.6vw,27px);min-width:0;box-shadow:0 6px 18px #17143b06;transition:box-shadow .2s,border-color .2s}
+body.view-programs article.programCard:is([hidden],.only-later){display:none!important}
+.programCard[data-theme=Business].degree{--a:#006952;--t:#def7ef}
+.programCard[data-theme=Computer].degree{--a:#2055bd;--t:#e6f0ff}
+.programCard[data-theme=Design].degree{--a:#983653;--t:#ffe8f0}
+.programCard[data-theme=Health].degree{--a:#8d4913;--t:#ffefdb}
+body.view-programs .catalogGrid .programCard:is(:hover,:focus-within){border-color:#b0a1ed;box-shadow:0 12px 28px #25145310}
+.programTop,.programCard .location{display:flex;align-items:center;gap:10px}
+.programTop svg{width:42px;height:42px;background:var(--t,var(--tint));padding:10px;border-radius:13px;flex:none;color:var(--a,var(--accent))}
+.programTop small{font-size:13px;font-weight:700;color:var(--a,var(--accent));letter-spacing:0;line-height:1.28}
+.programTop .saveDegree{margin-left:auto;flex:none;min-height:38px;border:1px solid #e5e1f2;color:#4c387f;padding:7px 11px;border-radius:11px}
+.programTop .saveDegree[aria-pressed=true]{color:white;background:#542ace}
+body .programCard.degree h3{font-size:clamp(22px,1.65vw,28px);line-height:1.13;letter-spacing:-.04em;margin:21px 0 10px;overflow-wrap:anywhere}
+.programCard h3 a{color:#15132a}
+body .programCard.degree>a{color:#5631bf;font-size:15px;line-height:1.4;align-self:start}
+.programCard .location{color:#54546c;gap:5px;margin:6px 0 20px;font-size:14px}
+.location svg{width:16px;height:16px}
+body .programCard.degree dl{display:grid;grid-template-columns:auto minmax(0,1fr);border:0;border-block:1px solid #eceaf3;padding:16px 0;gap:10px 8px;background:none;margin:auto 0 0;border-radius:0;font-size:14px;line-height:1.4}
+body .programCard.degree :is(dd,dt){margin:0}
+.programCard dt{color:#636177}
+.programCard dd{text-align:right;font-weight:650;overflow-wrap:anywhere}
+.programCard.degree dd a{color:#4e28ba;text-decoration:none}
+.programCard.degree a:hover{text-decoration:underline;text-underline-offset:3px}
+body .programCard.degree>p{display:block;margin:12px 0 16px;font-size:13px;color:#565569;line-height:1.45}
+body .programCard.degree .actions{display:grid;grid-template-columns:1.3fr 1fr;gap:9px;margin:0;padding:0}
+body .programCard.degree .actions a{display:flex;align-items:center;justify-content:center;padding:10px 4px;margin:0;border-radius:12px;font-size:14px;min-height:46px;border:0;white-space:nowrap;background:#f0ecff;color:#5028be}
+body .programCard.degree .actions .detail-link{background:#5a32d7;color:white}
+.programCard .show-course{display:none}
+@media(min-width:701px){
+@supports(grid-template-rows:subgrid){
+body.view-programs article.programCard{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-items:start}
+body .programCard.degree dl{margin:0;align-self:stretch}
+body .programCard.degree .actions{align-self:end}
+}}
+@media(max-width:1130px){body.view-programs .catalogGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:700px){body.view-programs .catalogGrid{grid-template-columns:minmax(0,1fr)}
+.view-programs .filters{padding:10px}
+.resultsBar #savedOnly{font-size:12px;padding:10px;white-space:nowrap}
+.resultsBar #count,.view-programs .courseNotice{font-size:13px}
+.resultsBar{margin:16px 0 10px}
+.programTop small{font-size:12px}
+.programTop .saveDegree{font-size:12px;padding:6px 8px}
+body .programCard.degree h3{margin-top:16px}
+body .programCard.degree .actions a{font-size:13px}
+}

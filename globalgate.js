@@ -23,7 +23,7 @@ if(one('.finder')&&innerWidth<620)one('.finder input').placeholder='University o
 ;
 const menuMore=one('.more')
 document.addEventListener('click',e=>{if(innerWidth>1080&&!menuMore.contains(e.target))menuMore.open=false})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menuMore.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&innerWidth>1080&&menuMore.open){menuMore.open=false;menuMore.querySelector('summary').focus({preventScroll:true})}})
 const publicPage=location.origin+location.pathname
 all('[data-share]').forEach(a=>{a.href=a.dataset.share+encodeURIComponent(publicPage);a.target='_blank';a.rel='noopener'})
 one('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(publicPage);one('#copied').textContent='Copied!';setTimeout(()=>one('#copied').textContent='',2200)}catch{prompt('Copy link',publicPage)}}
@@ -45,7 +45,7 @@ if(one('.filters')){
  const query=one('.filters input'),selects=all('.filters select'),fields=one('.degree')?['field','level','uni']:['city','region','subject']
  query.value=new URLSearchParams(location.search).get('q')||''
  function apply(){let n=0
- all('article').forEach(el=>{let hit=selects.every((s,i)=>!s.value||(el.dataset[fields[i]]||'').split(' · ').includes(s.value))&&(el.innerText+' '+el.textContent+' '+(el.dataset.subject||'')).toLowerCase().includes(query.value.toLowerCase().trim());el.hidden=!hit;if(hit)n++})
+ all('article').forEach(el=>{let hit=selects.every((s,i)=>!s.value||(el.dataset[fields[i]]||'').split(' · ').includes(s.value))&&(el.textContent+' '+(el.dataset.subject||'')).toLowerCase().includes(query.value.toLowerCase().trim());el.hidden=!hit;if(hit)n++})
  one('#count').textContent=n?'Showing '+n+' of '+all('article').length+' results':'No matches. Try clearing your filters.'
  one('.noresults').hidden=n!==0; if(one('.pending'))one('.pending').hidden=!one('.pending article:not([hidden])')}
  one('.filters').oninput=apply;one('.filters').onchange=apply;one('.filters .clear').onclick=()=>{query.value='';selects.forEach(s=>s.value='');apply()};apply()
@@ -72,14 +72,37 @@ shareBtn.setAttribute('aria-expanded','false')
 function pop(v){bar.classList.toggle('popped',v);shareBtn.setAttribute('aria-expanded',String(v))}
 shareBtn.onclick=()=>pop(!bar.classList.contains('popped'))
 document.addEventListener('click',e=>{if(!bar.contains(e.target)&&!shareBtn.contains(e.target))pop(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){pop(false);if(one('nav.open'))one('#menu').click()}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pop(false);if(one('nav.open')){closeNavigation();one('#menu').focus({preventScroll:true})}}})
 if(one('.progress')){
 let boxes=all('.story input[type=checkbox]')
 function render(){let n=boxes.filter(e=>e.checked).length;one('progress').max=boxes.length;one('progress').value=n;one('output').textContent=n+' of '+boxes.length+' ready'}
 boxes.forEach(b=>b.onchange=render);render()}
 if(innerWidth<=1080)menuMore.open=true
 one('#menu').addEventListener('click',()=>{if(innerWidth<=1080)menuMore.open=true})
-all('.slideNav button').forEach((b,i)=>b.onclick=()=>{const rail=one('.featured .grid'),distance=rail.children[1].offsetLeft-rail.children[0].offsetLeft;rail.scrollBy({left:(i?1:-1)*distance,behavior:'instant'})})
+if(one('#campusRail')){
+ const rail=one('#campusRail'),[prev,next]=all('.slideNav button'),counter=one('.slideCount')
+ let frame=0
+ const stride=()=>rail.children[1].offsetLeft-rail.children[0].offsetLeft
+ function sync(){
+  const start=Math.round(rail.scrollLeft/stride()),total=rail.children.length
+  const visible=Math.round(rail.clientWidth/stride())
+  prev.disabled=start===0
+  next.disabled=start+visible>=total
+  const text=(start+1)+(visible>1?'–'+Math.min(total,start+visible):'')+' / '+total
+  if(counter.textContent!==text)counter.textContent=text
+ }
+ function move(dir){
+  rail.scrollTo({left:(Math.round(rail.scrollLeft/stride())+dir)*stride(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ prev.onclick=()=>move(-1)
+ next.onclick=()=>move(1)
+ rail.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+ })
+ rail.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sync)},{passive:true})
+ new ResizeObserver(sync).observe(rail)
+ sync()
+}
 const masthead=one('header')
 const syncHeader=()=>masthead.classList.toggle('scrolled',scrollY>28)
 addEventListener('scroll',syncHeader,{passive:true})
@@ -87,7 +110,7 @@ syncHeader()
 
 ;
 const mobile=matchMedia('(max-width: 760px)')
-function closeNavigation(){one('nav').classList.remove('open');one('#menu').setAttribute('aria-expanded','false');document.body.classList.remove('navigating')}
+function closeNavigation(){one('nav').classList.remove('open');one('#menu').setAttribute('aria-expanded','false');one('#menu').setAttribute('aria-label','Menu');document.body.classList.remove('navigating')}
 one('#menu').addEventListener('click',()=>{
  const opened=one('nav').classList.contains('open')
  document.body.classList.toggle('navigating',opened);if(opened)pop(false)

@@ -2,27 +2,53 @@
 const find=s=>document.querySelector(s)
 if(find('.duo')){
  const rows=[...document.querySelectorAll('.directory tbody tr')].map(r=>Array.from(r.cells))
+ const holder=find('#picks'),third=holder.lastElementChild.cloneNode(true)
+ third.querySelector('span').innerHTML='Campus 3 <b>Change ⌄</b>'
+ third.querySelector('select').setAttribute('aria-label','Campus 3')
+ holder.append(third)
+ const keys=['left','right','third'],toggle=find('#third'),tabs=find('#focus')
  const picks=[...document.querySelectorAll('#picks select')]
  const url=new URL(location.href)
  const id=r=>r[0].querySelector('a').getAttribute('href').split('.')[0]
  picks.forEach((pick,i)=>{
   rows.forEach(r=>pick.add(new Option(r[0].textContent+' · '+r[1].textContent,id(r))))
   pick.selectedIndex=i
-  const chosen=url.searchParams.get(i?'right':'left')
+  const chosen=url.searchParams.get(keys[i])
   if(rows.some(r=>id(r)===chosen))pick.value=chosen
   pick.onchange=update
  })
  if(picks[0].value===picks[1].value)picks[1].selectedIndex=picks[0].selectedIndex?0:1
+ const used=new Set()
+ for(const p of picks){
+ if(used.has(p.value))p.value=[...p.options].find(o=>!used.has(o.value)).value
+ used.add(p.value)
+ }
+ let count=url.searchParams.has('third')?3:2
+ toggle.onclick=()=>{
+ count=5-count
+ if(count===3&&picks.slice(0,2).some(p=>p.value===picks[2].value)) picks[2].value=[...picks[2].options].find(o=>!picks.slice(0,2).some(p=>p.value===o.value)).value
+ update()
+ }
+ tabs.onchange=filter
+ function filter(){[...find('#results').children].forEach((e,i)=>e.hidden=!!i&&!!tabs.value&&!tabs.value.split(',').includes(String(i)))}
  const catalog=JSON.parse(find('#courses').textContent)
  function update(){
-  const pair=picks.map((pick,i)=>{
+  third.hidden=count===2
+ if(count===2)url.searchParams.delete('third')
+ toggle.textContent=count===2?'+ Add third campus':'Remove third campus'
+ find('.duo').style.setProperty('--cols',count)
+ const active=picks.slice(0,count)
+ const pair=active.map((pick,i)=>{
    const r=rows[pick.selectedIndex]
-   for(const opt of pick.options)opt.disabled=opt.value===picks[1-i].value
+   for(const opt of pick.options)opt.disabled=active.some(p=>p!==pick&&p.value===opt.value)
    pick.previousElementSibling.textContent=r[0].textContent
    const campus=catalog[id(r)]
-   pick.parentElement.style.backgroundImage=campus.photo?'linear-gradient(0deg,#100829f7, #10082933 85%),url('+campus.photo+')':'linear-gradient(135deg,#613ac7,#160e31)'
+   const label=pick.parentElement
+   label.style.setProperty('--campus','url('+(campus.photo|| (id(r)==='deakin'?'deakin.svg':'queens-mark.svg'))+')')
+   label.classList.toggle('logoChoice',!campus.photo)
+   label.dataset.city=r[1].textContent
    pick.parentElement.title=campus.caption
-   url.searchParams.set(i?'right':'left',pick.value)
+   url.searchParams.set(keys[i],pick.value)
    return r
   })
   history.replaceState(null,'',url.pathname+url.search+location.hash)
@@ -36,6 +62,7 @@ if(find('.duo')){
    'Campus guide':r=>r[0].innerHTML
   }
   find('#results').innerHTML='<div class="pair">'+pair.map(r=>'<div>'+r[0].textContent+'</div>').join('')+'</div>'+Object.entries(fields).map(([title,cell])=>'<div><h3>'+title+'</h3>'+pair.map(r=>'<div role="group" aria-label="'+r[0].textContent+'">'+cell(r)+'</div>').join('')+'</div>').join('')
+  filter()
  }
  update()
  find('.duo').hidden=false
