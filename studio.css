@@ -453,3 +453,23 @@ header .utility .socialHandles a:is(:hover,:focus-visible){background:#ffffff18;
  body header #menu{min-width:44px;min-height:44px}
  body main :is(select,input,textarea){scroll-margin-block:120px 84px}
 }
+.hero .controls .playHero{color:white}
+.hero .controls span{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ .hero .lead>*{animation:ggIntro .58s cubic-bezier(.22,.75,.25,1) backwards}
+ .hero .lead h1{animation-delay:60ms}
+ .hero .lead p{animation-delay:115ms}
+ .hero .lead .finder{animation-delay:165ms}
+ .hero .lead .leadlinks{animation-delay:205ms}
+ .banner h1,.uni-hero h1{animation:ggIntro .46s ease-out}
+ .controls button,.slideNav button,.schoolLinks a,.programCard .actions a,.saveDegree,.topics button{transition:background-color .22s,color .22s,transform .2s,box-shadow .22s}
+ .controls button:active,.slideNav button:active,.saveDegree:active,.topics button:active{transform:scale(.94)}
+ .schoolTitle img,.editorial .card img{transition:transform .45s ease}
+ #gg-options,.filters.expanded .selects,nav.open,.sharing.popped{animation:ggFade .19s ease-out}
+ @media(hover:hover){
+  .schoolTitle:hover img,.editorial .card:hover img{transform:scale(1.045)}
+  .schoolLinks a:hover,.programCard .actions a:hover{transform:translateY(-2px)}
+ }
+ @keyframes ggIntro{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ggFade{from{opacity:0}to{opacity:1}}
+}
