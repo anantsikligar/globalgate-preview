@@ -1,8 +1,8 @@
 (()=>{
 const catalog={"University of Southampton": ["BEng Software Engineering", "BSc Accounting and Finance", "BSc Business Analytics", "BSc Business Management", "BSc Computer Science", "BSc Creative Computing", "BSc Economics", "MSc Data Science", "MSc Economics", "MSc Finance"], "Deakin University": ["Master of Business Analytics", "Master of Applied Artificial Intelligence (Professional)", "Master of Cyber Security (Professional)"], "University of Wollongong": ["Bachelor of Business (Business Analytics & Finance)", "Bachelor of Computer Science (AI & Big Data)", "Bachelor of Computer Science (Cyber Security)", "Master of Applied AI", "Master of Applied Cyber Security", "Master of Financial Technology (FinTech)", "Master of Financial Technology (FinTech) Extension", "Graduate Certificate in Financial Technology (FinTech) (Full Time)", "Graduate Certificate in Financial Technology (FinTech) (Part Time)"], "Queen's University Belfast": ["MSc Business Analytics", "MSc Financial Analytics", "MSc Finance", "MSc Artificial Intelligence", "MSc Artificial Intelligence in Business", "MSc Construction and Project Management"], "University of Liverpool": ["MSc Computer Science", "BSc Accounting and Finance", "MSc Accounting and Finance", "BSc Biomedical Sciences", "BSc Computer Science", "BA Business Management", "BSc Computer Science with Software Development", "BSc Game Design"], "University of Bristol": ["BSc Data Science", "MSc Finance and Investment", "MA Immersive Arts", "MSc Financial Technology with Data Science"], "UNSW Sydney": ["Bachelor of Business", "BSc Computer Science", "Bachelor of Data Science and Decisions", "Master of Cyber Security"], "University of York": ["BA Business and Management", "BA Business of the Creative Industries", "BSc Computer Science", "BSc Computer Science with Artificial Intelligence", "BSc Computer Science with Cyber Security", "MSc Artificial Intelligence", "MSc Finance", "MSc Management"], "Illinois Institute of Technology": ["BS Artificial Intelligence", "BS Business Administration", "BS Business and Information Technology", "BS Computer Science", "BS Computer Science with Artificial Intelligence", "MAS Artificial Intelligence", "MS Computer Science with Artificial Intelligence", "MAS Data Science", "MBA"]}
 const form=document.querySelector('.inquiry form')
-if(!form)return
-const campus=form.elements.campus,course=form.elements.course
+if(!form&&!document.querySelector(".filters select"))return
+const campus=form?.elements.campus,course=form?.elements.course
 const titles=()=>campus.value && campus.value!=='Help me choose' ? catalog[campus.value.split(' — ')[0]]||[] : [...new Set(Object.values(catalog).flat())]
 const panel=document.createElement('div')
 panel.id='gg-options';panel.hidden=true;panel.setAttribute('role','listbox')
@@ -11,7 +11,7 @@ let current,items=[],active=-1
 function close(){
  if(!current)return
  const {input,source}=current
- if(source!==course)input.value=source.value
+ if(source!==course)input.value=input.readOnly?source.selectedOptions[0]?.text||"":source.value
  input.setAttribute('aria-expanded','false')
  input.removeAttribute('aria-activedescendant')
  current=null;panel.hidden=true
@@ -64,21 +64,29 @@ function show(ctx,term=''){
 }
 panel.addEventListener('pointerdown',e=>e.preventDefault())
 panel.addEventListener('mousedown',e=>e.preventDefault())
-for(const source of form.querySelectorAll('select,input[name=course]')){
+for(const source of document.querySelectorAll('.inquiry form select,.inquiry form input[name=course],.filters select')){
+ const filter=source.closest('.filters')
  const label=source.closest('label'),wrap=document.createElement('span')
  wrap.className='gg-picker'
  const input=source===course?course:document.createElement('input')
- const name=label.firstChild.textContent.trim()
+ const name=source.getAttribute('aria-label')||label.firstChild.textContent.trim()
  source.before(wrap)
  if(source!==course){
   input.type='text';input.placeholder=source.options[0].text;input.value=source.value
   input.required=source.required;source.required=false;source.hidden=true
-  if(source!==campus){
+  if(filter){
+   input.readOnly=true
+   input.inputMode='none'
+   const sync=()=>{input.value=source.selectedOptions[0]?.text||''}
+   filter.querySelector('.clear').addEventListener('click',()=>queueMicrotask(sync))
+   source.addEventListener('change',sync)
+   sync()
+  }else if(source!==campus){
    input.inputMode='none'
    input.addEventListener('beforeinput',e=>e.preventDefault())
   }
-  source.addEventListener('change',()=>input.value=source.value)
-  source.style.display='none';label.after(source)
+  if(!filter)source.addEventListener('change',()=>input.value=source.value)
+  source.style.display='none';if(!filter)label.after(source)
  }
  wrap.append(input)
  input.autocomplete='off'
@@ -88,6 +96,15 @@ for(const source of form.querySelectorAll('select,input[name=course]')){
  input.addEventListener('input',()=>{if(input.inputMode!=='none')show(ctx,input.value)})
  input.addEventListener('blur',()=>{if(current===ctx)close()})
  input.addEventListener('keydown',e=>{
+  if(filter&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   if(current!==ctx)show(ctx)
+   clearTimeout(ctx.timeout)
+   ctx.prefix=(ctx.prefix||'')+e.key.toLowerCase()
+   ctx.timeout=setTimeout(()=>ctx.prefix='',600)
+   const i=items.findIndex(o=>o.text.toLowerCase().startsWith(ctx.prefix))
+   if(i>=0)highlight(i)
+   return
+  }
   if(e.key==='Escape'){close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault();if(current!==ctx)show(ctx)
