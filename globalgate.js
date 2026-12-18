@@ -5,7 +5,8 @@ one('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',one('nav').
  const hero=one('.hero'),ease='cubic-bezier(.22,.75,.25,1)'
  function appear(el,delay=0){
   if(!el||reduced.matches)return
-  el.animate([{opacity:.15,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:430,delay,easing:ease,fill:'backwards'})
+  if(el.getAnimations().some(a=>a.id==='ggReveal'))return
+  el.animate([{opacity:.6,translate:'0 7px'},{opacity:1,translate:'0 0'}],{id:'ggReveal',duration:290,delay,easing:ease,fill:'backwards'})
  }
  if(hero&&one('.scene')){
   const controls=one('.controls'),counter=one('.controls span'),buttons=all('.controls button')
@@ -16,7 +17,7 @@ one('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',one('nav').
    hero.insertBefore(picture,one('.lead'));picture.src=src+'.webp'
    return picture
   })]
-  let index=0,requested=0,token=0,paused=reduced.matches,visible=false,timer,start
+  let transition,index=0,requested=0,token=0,paused=reduced.matches,visible=false,timer,start
   const play=document.createElement('button')
   play.type='button';play.className='playHero';buttons[0].before(play)
   function schedule(){
@@ -33,13 +34,18 @@ one('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',one('nav').
    try{await picture.decode()}catch{}
    if(ticket!==token)return
    if(!picture.naturalWidth){requested=index;schedule();return}
+   if(transition?.playState==='running'&&!reduced.matches){
+    transition.playbackRate=3
+    await transition.finished.catch(()=>{})
+    if(ticket!==token)return
+   }
    const old=slides[index]
    slides.forEach(s=>{s.getAnimations().forEach(a=>a.cancel());s.style.opacity=s===picture?'1':'0';s.setAttribute('aria-hidden',String(s!==picture))})
    hero.insertBefore(picture,one('.lead'))
    index=n;counter.textContent='0'+(index+1)+' / 03'
    if(!reduced.matches&&old!==picture){
-    old.animate([{opacity:1},{opacity:1}],{duration:700})
-    picture.animate([{opacity:0,transform:'translateX('+direction*2+'%) scale(1.06)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:680,easing:ease})
+    old.animate([{opacity:1},{opacity:1}],{duration:680})
+    transition=picture.animate([{opacity:0,transform:'translateX('+direction*2+'%) scale(1.06)'},{opacity:1,transform:'translateX(0) scale(1)'}],{duration:680,easing:ease})
     appear(counter)
    }
    schedule()
@@ -47,15 +53,17 @@ one('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',one('nav').
   buttons.forEach((btn,i)=>btn.onclick=()=>move(i?1:-1))
   play.onclick=()=>{paused=!paused;schedule()}
   hero.addEventListener('touchstart',e=>{start=e.touches.length===1&&!e.target.closest('input,a,button,form')?e.touches[0]:null},{passive:true})
+  hero.addEventListener('touchcancel',()=>{start=null},{passive:true})
   hero.addEventListener('touchend',e=>{
    if(!start)return
    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
    start=null
    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.65)move(dx<0?1:-1)
   },{passive:true})
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:.15}).observe(hero)
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting&&e.intersectionRatio>=.15;schedule()},{threshold:.15}).observe(hero)
   document.addEventListener('visibilitychange',schedule)
-  reduced.addEventListener('change',()=>{paused=reduced.matches;schedule()})
+
+  reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused)slides.forEach(s=>s.getAnimations().forEach(a=>a.cancel()));schedule()})
   schedule()
  }
  if(!reduced.matches){
@@ -146,26 +154,35 @@ if(innerWidth<=1080)menuMore.open=true
 one('#menu').addEventListener('click',()=>{if(innerWidth<=1080)menuMore.open=true})
 if(one('#campusRail')){
  const rail=one('#campusRail'),[prev,next]=all('.slideNav button'),counter=one('.slideCount')
- let frame=0
+ let frame=0,target=null,settle
  const stride=()=>rail.children[1].offsetLeft-rail.children[0].offsetLeft
  function sync(){
   const start=Math.round(rail.scrollLeft/stride()),total=rail.children.length
   const visible=Math.round(rail.clientWidth/stride())
-  prev.disabled=start===0
-  next.disabled=start+visible>=total
+  if(target!==null&&Math.abs(rail.scrollLeft-target*stride())<1)target=null
+  const position=target??start
+  if(prev.disabled!==(position===0))prev.disabled=position===0
+  if(next.disabled!==(position+visible>=total))next.disabled=position+visible>=total
   const text=(start+1)+(visible>1?'–'+Math.min(total,start+visible):'')+' / '+total
   if(counter.textContent!==text)counter.textContent=text
  }
  function move(dir){
-  rail.scrollTo({left:(Math.round(rail.scrollLeft/stride())+dir)*stride(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  const step=stride(),max=Math.round((rail.scrollWidth-rail.clientWidth)/step)
+  target=Math.max(0,Math.min(max,(target??Math.round(rail.scrollLeft/step))+dir))
+  clearTimeout(settle)
+  settle=setTimeout(()=>{target=null;sync()},900)
+  rail.scrollTo({left:target*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  }
+ const release=()=>{target=null;clearTimeout(settle);sync()}
+ rail.addEventListener('pointerdown',release,{passive:true})
+ rail.addEventListener('wheel',release,{passive:true})
  prev.onclick=()=>move(-1)
  next.onclick=()=>move(1)
  rail.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
  })
- rail.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(sync)},{passive:true})
- new ResizeObserver(sync).observe(rail)
+ rail.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})},{passive:true})
+ new ResizeObserver(release).observe(rail)
  sync()
 }
 const masthead=one('header')

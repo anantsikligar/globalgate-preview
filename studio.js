@@ -9,7 +9,12 @@ if(numbers&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const label=el.textContent,n=parseInt(label),start=performance.now()+80*i
  el.setAttribute('aria-label',label)
  el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:460,delay:i*80,fill:'backwards'})
- if(n)requestAnimationFrame(function tick(t){const f=Math.min(1,Math.max(0,(t-start)/1150));el.textContent=label.replace(/\d+/,Math.round(n*(1-(1-f)**3)));if(f<1)requestAnimationFrame(tick)})
+ if(n)requestAnimationFrame(function tick(t){
+  const f=Math.min(1,Math.max(0,(t-start)/1150))
+  const text=label.replace(/\d+/,Math.round(n*(1-(1-f)**3)))
+  if(el.textContent!==text)el.firstChild.nodeValue=text
+  if(f<1)requestAnimationFrame(tick)
+ })
  })
  },{threshold:.18});io.observe(numbers)
 }
