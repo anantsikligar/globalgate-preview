@@ -18,11 +18,11 @@ function close(){
 }
 function place(){
  if(!current)return
- const r=current.input.getBoundingClientRect(),h=window.innerHeight
- const top=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom)
+ const r=current.input.getBoundingClientRect(),v=window.visualViewport,h=v?v.offsetTop+v.height:innerHeight
+ const top=Math.max(v?.offsetTop||0,document.querySelector('header').getBoundingClientRect().bottom)
  if(r.bottom<top||r.top>h){close();return}
  const below=h-r.bottom-12,above=r.top-top-12,up=below<230&&above>below
- Object.assign(panel.style,{width:r.width+'px',left:r.left+'px',maxHeight:Math.max(50,Math.min(268,up?above:below))+'px',top:up?'auto':r.bottom+5+'px',bottom:up?h-r.top+5+'px':'auto'})
+ Object.assign(panel.style,{width:r.width+'px',left:r.left+'px',maxHeight:Math.max(50,Math.min(268,up?above:below))+'px',top:up?'auto':r.bottom+5+'px',bottom:up?innerHeight-r.top+5+'px':'auto'})
 }
 function highlight(n){
  if(!items.length)return
@@ -73,23 +73,26 @@ for(const source of form.querySelectorAll('select,input[name=course]')){
  if(source!==course){
   input.type='text';input.placeholder=source.options[0].text;input.value=source.value
   input.required=source.required;source.required=false;source.hidden=true
-  input.readOnly=source!==campus
+  if(source!==campus){
+   input.inputMode='none'
+   input.addEventListener('beforeinput',e=>e.preventDefault())
+  }
   source.addEventListener('change',()=>input.value=source.value)
   source.style.display='none';label.after(source)
  }
  wrap.append(input)
  input.autocomplete='off'
- for(const [key,value] of Object.entries({'role':'combobox','aria-label':name,'aria-controls':panel.id,'aria-expanded':'false','aria-autocomplete':input.readOnly?'none':'list'}))input.setAttribute(key,value)
+ for(const [key,value] of Object.entries({'role':'combobox','aria-label':name,'aria-controls':panel.id,'aria-expanded':'false','aria-autocomplete':input.inputMode==='none'?'none':'list'}))input.setAttribute(key,value)
  const ctx={input,source}
- input.addEventListener('click',()=>{if(current===ctx){close();return}show(ctx);if(!input.readOnly)input.select()})
- input.addEventListener('input',()=>{if(!input.readOnly)show(ctx,input.value)})
+ input.addEventListener('click',()=>{if(current===ctx){close();return}show(ctx);if(input.inputMode!=='none')input.select()})
+ input.addEventListener('input',()=>{if(input.inputMode!=='none')show(ctx,input.value)})
  input.addEventListener('blur',()=>{if(current===ctx)close()})
  input.addEventListener('keydown',e=>{
   if(e.key==='Escape'){close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){
    e.preventDefault();if(current!==ctx)show(ctx)
    highlight(active<0?(e.key==='ArrowUp'?items.length-1:0):active+(e.key==='ArrowDown'?1:-1))
-  }else if(e.key==='Enter'||(input.readOnly&&e.key===' ')){
+  }else if(e.key==='Enter'||(input.inputMode==='none'&&e.key===' ')){
    e.preventDefault()
    if(current!==ctx)show(ctx)
    else if(active>=0)choose(active)
@@ -99,6 +102,21 @@ for(const source of form.querySelectorAll('select,input[name=course]')){
  })
 }
 document.addEventListener('pointerdown',e=>{if(current&&!panel.contains(e.target)&&e.target!==current.input)close()})
+window.visualViewport?.addEventListener('scroll',place)
+window.visualViewport?.addEventListener('resize',place)
 window.addEventListener('resize',place)
 window.addEventListener('scroll',place,{passive:true})
+})()
+;(()=>{
+ const filters=document.querySelector('.filters')
+ if(!filters)return
+ const search=filters.querySelector('input'),placeholder=search.placeholder
+ const narrow=matchMedia('(max-width:420px)')
+ function fit(){search.placeholder=narrow.matches?'Search':placeholder}
+ fit();narrow.addEventListener('change',fit)
+ if(document.body.classList.contains('view-universities')){
+  const count=document.querySelector('#count'),small=matchMedia('(max-width:760px)')
+  function align(){if(small.matches)filters.querySelector('.clear').before(count);else filters.after(count)}
+  align();small.addEventListener('change',align)
+ }
 })()

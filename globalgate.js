@@ -64,7 +64,7 @@ if(one('.inquiry')){
  external.textContent='Send a live enquiry on global-gate.in ↗'
  one('.inquiry>div').append(external)
 }
-if(one('#booking')&&window.IntersectionObserver)new IntersectionObserver(entries=>{one('.wa').hidden=entries[0].isIntersecting}).observe(one('#calendar'))
+if(one('#booking')&&window.IntersectionObserver)new IntersectionObserver(entries=>{one('.wa').hidden=!smallMenu.matches&&entries[0].isIntersecting}).observe(one('#calendar'))
 
 ;
 const bar=document.querySelector('.sharing'),shareBtn=document.querySelector('.share-float')
@@ -117,7 +117,7 @@ one('#menu').addEventListener('click',()=>{
  one('#menu').setAttribute('aria-label',opened?'Close menu':'Menu')
 })
 document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a,.share-float'))closeNavigation()})
-smallMenu.addEventListener('change',closeNavigation)
+smallMenu.addEventListener('change',()=>{closeNavigation();pop(false);if(smallMenu.matches)one('.wa').hidden=false})
 all('.foot-toggle,.contents-toggle').forEach(b=>b.onclick=()=>{let opened=b.parentNode.classList.toggle('expanded');b.setAttribute('aria-expanded',String(opened))})
 if(one('#place'))one('#place').onchange=e=>all('tbody tr').forEach(r=>r.hidden=!!e.target.value&&r.cells[1].textContent!==e.target.value)
 if(one('.filters')){

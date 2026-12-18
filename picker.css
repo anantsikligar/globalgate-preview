@@ -15,9 +15,25 @@ body main .filters .clear{font-size:13px;min-height:38px;height:38px;padding:0}
 .gg-picker{display:block;position:relative;width:100%;margin-top:6px}
 .gg-picker:after{content:'';position:absolute;right:17px;top:50%;width:7px;height:7px;border:solid #544d6d;border-width:0 1.7px 1.7px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 body .inquiry .gg-picker input{box-sizing:border-box;margin:0;height:50px;padding:0 40px 0 14px;text-overflow:ellipsis;font-size:16px;line-height:1.3;cursor:pointer}
-body .inquiry .gg-picker input:not([readonly]){cursor:text}
+body .inquiry .gg-picker input:not([inputmode=none]){cursor:text}
 body .inquiry .gg-picker input:focus{outline:2px solid #8264e7;outline-offset:1px}
 #gg-options{position:fixed;z-index:10000;background:white;padding:6px;border:1px solid #dfdbea;border-radius:13px;box-sizing:border-box;box-shadow:0 12px 32px #19103924;overscroll-behavior:contain;overflow-y:auto;font-size:15px;color:#292442;line-height:1.35}
 #gg-options [role=option]{border-radius:8px;padding:12px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
 #gg-options [aria-selected=true]{font-weight:700;color:#542ace;background:#f2eeff}
 #gg-options :is(.pointed,[role=option]:hover){background:#e8e2ff;color:#391b99}
+@media(max-width:760px){
+body main .filters .refine{min-width:94px;white-space:nowrap;padding-inline:8px;font-size:14px}
+body main .filters .selects{min-width:0;padding:10px}
+body main .filters .selects label{width:100%;min-width:0}
+body main .filters select{width:100%;min-width:0;font-size:16px}
+body main .filters button.clear{min-height:44px;height:44px;font-size:14px;padding:0 3px}
+body.view-universities main #count{margin:-56px 119px 32px 16px;line-height:22px}
+body.view-universities main #count:has(+ .noresults:not([hidden])){margin:12px 0}
+body .inquiry .gg-picker input{font-size:16px}
+#gg-options{font-size:16px;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:760px){
+body.view-universities main .filters #count,body.view-universities main .filters #count:has(+ .noresults:not([hidden])){margin:0;min-height:0;grid-column:1;align-self:center;line-height:1.35;font-size:13px}
+body.view-universities main .filters button.clear{grid-column:2}
+body.view-universities main .filters .refine{width:100%!important}
+}
