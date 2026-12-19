@@ -43,3 +43,4 @@ body main .filters .gg-picker input{background-image:none}
 body main .filters .gg-picker:has([aria-expanded=true]):after{transform:translateY(-30%) rotate(225deg);border-color:#542ace}
 body main .filters .gg-picker input{cursor:pointer;caret-color:transparent;color:#18152d}
 body main .filters .gg-picker input[aria-expanded=true]{outline:2px solid #7956ed;outline-offset:1px}
+body .finder input[role=combobox]{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#544d6d 50%),linear-gradient(135deg,#544d6d 50%,transparent 50%);background-position:right 21px center,right 15px center;background-size:6px 6px;background-repeat:no-repeat}
